@@ -7,7 +7,8 @@ import Select from "react-select";
 import { MdEdit } from "react-icons/md";
 import { MdDeleteOutline } from "react-icons/md";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-
+import { FaEdit } from "react-icons/fa";
+import { createPortal } from "react-dom";
 import Papa from "papaparse";
 import { saveAs } from "file-saver";
 
@@ -1183,6 +1184,8 @@ function RegistrationDataTable({
   
 }){
     const [openQCRecordId, setOpenQCRecordId] = useState(null);
+    const [ratingRecord, setRatingRecord] = useState(null); const [ratingValue, setRatingValue] = useState(""); const [ratings, setRatings] = useState({});
+const saveRating = async () => { try { const token = sessionStorage.getItem("influnexa_admin_token"); const value = ratingValue === "" ? null : Number(ratingValue); await axios.patch(`${Config.API_URL}/admin/influencers/${ratingRecord._id}/performance-rating`, { performanceRating: value }, { headers: { "x-admin-token": token } }); setRatings((p) => ({ ...p, [ratingRecord._id]: value ?? "" })); setRatingRecord(null); } catch (e) { console.error(e); alert("Failed to save rating"); } };
 
 
   return (
@@ -1206,6 +1209,7 @@ function RegistrationDataTable({
     <th>QC Action</th>
     <th>QC Last Updated</th>
     <th>QC Checked By</th>
+    <th>Performance Rating</th>
             <th className="admin-actions-column">Actions</th>
           </tr>
         </thead>
@@ -1232,12 +1236,14 @@ function RegistrationDataTable({
                     <Pill tone={registrationStatusTone(record.status)}>
                       {formatStatus(record.status)}
                     </Pill>
-                  ) : (
-                    <RegistrationTableCell
-                      record={record}
-                      field={[label, key, valueType]}
-                    />
-                  )}
+   ) : key === "whatsappNumber" && record.whatsappNumber ? (
+  <a className="!text-inherit !font-[inherit] !text-[length:inherit] !no-underline" style={{ color: "inherit", fontWeight: "inherit", fontSize: "inherit", textDecoration: "none" }} href={`https://wa.me/${String(record.whatsappNumber).replace(/\D/g, "").replace(/^(?=\d{10}$)/, "91")}?text=${encodeURIComponent(`Hi ${(record.fullName || "").split(" ")[0]}, we want to collab with you`)}`} target="_blank" rel="noopener noreferrer">{record.whatsappNumber}</a>
+) : (
+  <RegistrationTableCell
+    record={record}
+    field={[label, key, valueType]}
+  />
+)}
                 </td> 
               ))}
               {/* QC REMARK */}
@@ -1370,7 +1376,7 @@ setOpenQCRecordId(null);
     <td className="px-4 py-5 whitespace-nowrap">
       {record.qcCheckedBy || "Not Checked Yet"}
     </td>
-
+<td className="px-4 py-5 whitespace-nowrap"><div className="flex items-center gap-2"><input readOnly value={(ratings[record._id] ?? record.performanceRating) != null && (ratings[record._id] ?? record.performanceRating) !== "" ? `${ratings[record._id] ?? record.performanceRating}/10` : ""} placeholder="Not Rated" className="w-24 h-10 px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm text-slate-700 outline-none" /><button type="button"onClick={() => { setRatingRecord(record); setRatingValue(""); }} className="bg-green-600 hover:bg-green-700 text-white p-2 rounded-md transition" title="Edit performance rating"><FaEdit /></button></div></td>
               <td className="admin-actions-column">
                 <RegistrationStatusButtons
                   record={record}
@@ -1391,7 +1397,13 @@ setOpenQCRecordId(null);
           )}
         </tbody>
       </table>
+     {ratingRecord && createPortal(
+  <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 px-4"><div className="w-full max-w-[400px] bg-white rounded-2xl shadow-2xl p-6"><h2 className="text-lg font-bold text-slate-800">Performance Rating</h2><p className="text-sm text-slate-500 mb-4">{ratingRecord.fullName}</p><div className="flex items-center gap-3"><input type="number" min="1" max="10" step="1" value={ratingValue} onChange={(e) => setRatingValue(e.target.value === "" ? "" : Math.min(10, Math.max(1, Number(e.target.value))))} placeholder="Rate from 1 to 10" className="w-full h-12 px-4 rounded-xl border border-slate-300 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200" /><span className="text-lg font-bold text-slate-700">/ 10</span></div><div className="flex justify-end gap-3 mt-5"><button type="button" onClick={() => setRatingRecord(null)} className="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button><button type="button" onClick={saveRating} className="px-5 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700">Save</button></div></div></div>,
+  document.body
+)}
     </div>
+
+    
   );
 }
 
@@ -1611,6 +1623,20 @@ onChange={(selected) => {
       onFilter: () => "",
     }}
     noOptionsMessage={() => "No options available"}
+  />
+</label>
+<label>
+  Custom Instagram Followers
+  <input
+    className="registration-global-search"
+    placeholder="e.g. 3456-56789 or 3456"
+    value={filters.customInstagramFollowers || ""}
+    onChange={(event) =>
+      onFilterChange(
+        "customInstagramFollowers",
+        event.target.value.replace(/[^0-9kKmM.-]/g, "")
+      )
+    }
   />
 </label>
 
@@ -3142,7 +3168,7 @@ useEffect(() => {
     }
     if (activeTab === "influencers") {
       const cleared = { search: "", status: "", country: "", state: "", location: "", language: "", platform: "", category: "", campaignType: "",
-  influencerType: "", followerMin: "", followerMax: "",followerRange: "", from: "", to: "", qcStatus: "",};
+  influencerType: "", followerMin: "", followerMax: "",followerRange: "", customInstagramFollowers: "",from: "", to: "", qcStatus: "",};
       setInfluencerFilters(cleared);
       setInfluencerQuery(cleared);
     }
