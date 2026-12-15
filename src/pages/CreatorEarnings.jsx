@@ -1,0 +1,50 @@
+
+import React,{useState} from "react";
+import {Home,Megaphone,Bookmark,MessageCircle,Wallet,Bell,Search,CheckCircle2,Settings,HelpCircle,Download,ChevronRight,Clock,IndianRupee,ChartNoAxesColumn,Hourglass,Menu} from "lucide-react";
+import logo from "../assets/influnexa-logo.png";
+
+const transactions=[
+{id:1,title:"Glow Naturally – Skincare",brand:"GlowNest Beauty",platform:"Instagram",amount:15000,status:"Pending",date:"5 Sep 2026"},
+{id:2,title:"Fitness Routine Challenge",brand:"FitLife",platform:"Instagram",amount:20000,status:"Paid",date:"28 Aug 2026"},
+{id:3,title:"Travel the Unseen",brand:"Wanderly",platform:"YouTube",amount:30000,status:"Paid",date:"20 Aug 2026"},
+{id:4,title:"Unbox the Future",brand:"TechVibe",platform:"YouTube",amount:25000,status:"Pending",date:"15 Aug 2026"},
+{id:5,title:"Festive Fashion Edit",brand:"StyleHub",platform:"Instagram",amount:10000,status:"Paid",date:"5 Aug 2026"}
+];
+const money=n=>"₹"+n.toLocaleString("en-IN");
+
+export default function CreatorEarnings(){
+const [tab,T]=useState("All"),[search,S]=useState(""),[status,F]=useState("All"),[platform,P]=useState("All"),[method,M]=useState("Bank Account"),[withdraw,W]=useState(false);
+const rows=transactions.filter(x=>(tab==="All"||x.status===tab)&& (status==="All"||x.status===status)&&(platform==="All"||x.platform===platform)&&(x.title+x.brand).toLowerCase().includes(search.toLowerCase()));
+const nav=[["Home",Home],["Campaigns",Megaphone],["Saved",Bookmark],["Messages",MessageCircle],["Earnings",Wallet]];
+return <div className="min-h-screen bg-slate-50 pb-20 text-slate-900 lg:pb-5">
+<header className="sticky top-0 z-40 flex h-[68px] items-center justify-between bg-[#071326] px-4 text-white shadow"><a href="/creator/dashboard" className="flex items-center gap-2"><img src={logo} className="h-11 w-11 rounded-xl bg-black object-contain p-1"/><span><b className="text-xl">Influnexa</b><small className="block text-[8px] tracking-[2px]">INFLUENCE. CONNECT. GROW.</small></span></a><nav className="hidden gap-7 text-sm lg:flex">{nav.map(([n])=><a key={n} href={n==="Home"||n==="Campaigns"?"/creator/dashboard":`/creator/${n.toLowerCase()}`} className={n==="Earnings"?"rounded-full bg-emerald-600 px-4 py-2":""}>{n}</a>)}</nav><div className="flex items-center gap-3"><Bell/><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" className="h-10 w-10 rounded-full object-cover"/></div></header>
+<div className="mx-auto grid max-w-[1600px] gap-5 p-3 sm:p-5 lg:grid-cols-[230px_minmax(0,1fr)]">
+<aside className="hidden space-y-4 lg:block">
+<section className="rounded-2xl bg-white p-5 text-center shadow"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200" className="mx-auto h-24 w-24 rounded-full object-cover"/><h2 className="mt-2 font-black">Creator Name</h2><p className="text-xs text-slate-500">@yourusername</p><p className="my-3 text-xs text-emerald-700"><CheckCircle2 className="inline" size={15}/> Verified Creator</p><div className="grid grid-cols-3 text-xs"><span>24.8K<br/>Followers</span><span>6.2%<br/>Eng. Rate</span><span>Lifestyle<br/>Niche</span></div><a href="/creator/profile" className="mt-4 block rounded-xl border border-emerald-700 p-2 text-sm font-bold text-emerald-800">✎ Edit Profile</a></section>
+<section className="rounded-2xl bg-white p-3 shadow">{["Campaign Feed","My Applications","My Collaborations","Deliverables","Saved Campaigns","Interested","Earnings","Profile","Insights"].map((n,i)=><a key={n} href={i===0?"/creator/dashboard":i===1?"/creator/my-applications":i===2?"/creator/my-collaborations":i===3?"/creator/deliverables":i===7?"/creator/profile":`/creator/${n.toLowerCase().replaceAll(" ","-")}`} className={`mb-1 flex gap-3 rounded-xl p-3 text-sm font-semibold ${i===6?"bg-emerald-100 text-emerald-900":""}`}>{["⌂","▤","🤝","📁","♧","♡","₹","♙","▥"][i]} {n}</a>)}</section>
+<section className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-100 p-5"><div className="text-3xl">👑</div><h3 className="text-xl font-black">Get More Brand Deals</h3><p className="my-3 text-sm">✓ Complete your profile<br/>✓ Add your media kit<br/>✓ Keep your stats updated</p><a href="/creator/profile" className="block rounded-xl bg-emerald-800 p-3 text-center text-sm font-bold text-white">Complete Now →</a></section>
+</aside>
+
+<main className="min-w-0">
+<div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-2xl font-black sm:text-3xl">Earnings & Payments</h1><p className="mt-1 text-sm text-slate-500">Track your earnings, manage payments and view your transaction history.</p></div><button onClick={()=>alert("Connect payment settings API here.")} className="flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-xs font-bold"><Settings size={16}/> Payment Settings</button></div>
+
+<div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+{[["Total Earnings","₹1,25,000","+32% vs last month",IndianRupee,"bg-emerald-100 text-emerald-700"],["Pending Payment","₹25,000","2 campaigns",Hourglass,"bg-purple-100 text-purple-700"],["Paid Amount","₹1,00,000","8 campaigns",CheckCircle2,"bg-blue-100 text-blue-700"],["Total Campaigns","12","+5 this month",ChartNoAxesColumn,"bg-orange-100 text-orange-700"]].map(([n,v,d,I,c])=><section key={n} className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm"><span className={`rounded-full p-3 ${c}`}><I size={22}/></span><div><p className="text-xs text-slate-500">{n}</p><b className="text-xl">{v}</b><p className="text-[11px] text-emerald-700">{d}</p></div></section>)}
+</div>
+
+<div className="my-5 grid gap-4 xl:grid-cols-[1.4fr_1fr]">
+<section className="rounded-2xl bg-white p-4 shadow-sm"><div className="mb-5 flex items-center justify-between"><h3 className="font-black">Earnings Overview</h3><select className="rounded-lg border p-2 text-xs"><option>Last 6 Months</option><option>Last 12 Months</option><option>This Year</option></select></div><div className="flex h-44 items-end justify-around gap-2 border-b border-slate-100 px-2">{[15,22,28,35,48,53,67,73,95].map((v,i)=><div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-2"><div title={`${v*500} earnings`} style={{height:`${v}%`}} className={`w-full max-w-8 rounded-t-md ${i===8?"bg-emerald-700":"bg-emerald-200"}`}/><span className="text-[10px] text-slate-500">{["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"][i]}</span></div>)}</div><p className="mt-2 text-center text-[10px] text-slate-400">Illustrative monthly earnings chart</p></section>
+<section className="rounded-2xl bg-white p-4 shadow-sm"><h3 className="font-black">Earnings by Platform</h3><div className="mt-5 flex flex-wrap items-center justify-center gap-5"><div className="grid h-36 w-36 shrink-0 place-items-center rounded-full" style={{background:"conic-gradient(#d946ef 0 45%,#ef233c 45% 70%,#111827 70% 85%,#6d28d9 85% 95%,#94a3b8 95% 100%)"}}><div className="grid h-24 w-24 place-content-center rounded-full bg-white text-center"><b className="text-sm">₹1,25,000</b><span className="text-[10px] text-slate-500">Total</span></div></div><div className="space-y-3 text-xs">{[["Instagram","45%","bg-fuchsia-500"],["YouTube","25%","bg-red-500"],["TikTok","15%","bg-slate-900"],["UGC","10%","bg-violet-700"],["Other","5%","bg-slate-400"]].map(([n,v,c])=><p key={n} className="flex items-center gap-2"><i className={`h-2.5 w-2.5 rounded-full ${c}`}/>{n}<b className="ml-auto">{v}</b></p>)}</div></div></section>
+</div>
+
+<section className="rounded-2xl bg-white p-4 shadow-sm">
+<div className="mb-4 flex flex-wrap gap-6 border-b">{["All","Pending","Paid"].map(n=><button key={n} onClick={()=>T(n)} className={`border-b-2 px-2 py-3 text-sm font-bold ${tab===n?"border-emerald-700 text-emerald-800":"border-transparent text-slate-500"}`}>{n} {n==="All"?"(5)":n==="Pending"?"(2)":"(3)"}</button>)}</div>
+<div className="mb-4 grid gap-2 sm:grid-cols-[1fr_150px_150px]"><div className="flex items-center gap-2 rounded-xl border px-3"><Search size={16}/><input value={search} onChange={e=>S(e.target.value)} placeholder="Search campaigns or brands..." className="w-full py-3 text-xs outline-none"/></div><select value={status} onChange={e=>F(e.target.value)} className="rounded-xl border p-3 text-xs"><option>All</option><option>Pending</option><option>Paid</option></select><select value={platform} onChange={e=>P(e.target.value)} className="rounded-xl border p-3 text-xs"><option>All</option><option>Instagram</option><option>YouTube</option></select></div>
+<div className="overflow-x-auto"><table className="w-full min-w-[700px] text-left text-xs"><thead className="border-b text-slate-500"><tr>{["Campaign","Brand","Amount","Status","Date","Invoice"].map(n=><th key={n} className="p-3">{n}</th>)}</tr></thead><tbody>{rows.map(x=><tr key={x.id} className="border-b last:border-0"><td className="p-3 font-bold">{x.title}<p className="mt-1 font-normal text-slate-500">{x.platform}</p></td><td className="p-3">{x.brand}</td><td className="p-3 font-black">{money(x.amount)}</td><td className="p-3"><span className={`rounded-full px-3 py-1 font-bold ${x.status==="Paid"?"bg-emerald-100 text-emerald-800":"bg-orange-100 text-orange-700"}`}>{x.status}</span></td><td className="p-3">{x.date}</td><td className="p-3">{x.status==="Paid"?<button onClick={()=>alert("Connect invoice download API here.")} className="flex items-center gap-1 text-emerald-800"><Download size={14}/> Download</button>:"—"}</td></tr>)}</tbody></table>{!rows.length&&<p className="p-8 text-center text-sm text-slate-500">No transactions found.</p>}</div>
+</section>
+</main>
+</div>
+
+<nav className="fixed bottom-0 left-0 right-0 z-40 flex justify-around border-t bg-white px-1 py-2 shadow-lg lg:hidden">{nav.map(([n,Icon])=><a key={n} href={n==="Home"||n==="Campaigns"?"/creator/dashboard":`/creator/${n.toLowerCase()}`} className={`flex flex-col items-center gap-1 px-3 py-1 text-[10px] ${n==="Earnings"?"rounded-xl bg-emerald-50 font-bold text-emerald-800":"text-slate-600"}`}><Icon size={21}/>{n}</a>)}</nav>
+</div>;
+}
