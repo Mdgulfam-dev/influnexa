@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 import Button from "./Button";
 import influnexaLogo from "../assets/influnexa-logo.png";
 const navItems = [
-  ["Home", "/#home"], ["Services", "/#services"], ["Creators", "/#influencers"], ["Creator Network", "/creators-roster"],
-  ["Case Studies", "/#case-studies"], ["Blog", "/blog"], ["Careers", "/careers"], ["About Us", "/about"],
+  ["Home", "/#home"],
+  //  ["Services", "/#services"], 
+  //  ["Creators", "/#influencers"], 
+   ["Creator Network", "/creators-roster"],
+  // ["Case Studies", "/#case-studies"],
+   ["Blog", "/blog"], ["Careers", "/careers"], ["About Us", "/about"],
 ];
 export default function Navbar({ theme = "light", onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false); const [open, setOpen] = useState(false); const isDark = theme === "dark";
@@ -22,7 +26,7 @@ export default function Navbar({ theme = "light", onToggleTheme }) {
           <button className="theme-toggle grid h-11 w-11 place-items-center rounded-full" type="button" onClick={onToggleTheme} aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}>
             {isDark ? (<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19" /></svg>) : (<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.4A8 8 0 0 1 8.6 4a8.7 8.7 0 1 0 11.4 11.4Z" /></svg>)}
           </button>
-          <Button href="/register/brand">Start Campaign</Button>
+<Button href="/login">Login</Button>
         </div>
         <button className="theme-toggle nav-menu-button grid h-11 w-11 place-items-center rounded-full text-white lg:hidden" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="mobile-navigation" aria-label="Open menu">
           <span className="h-0.5 w-5 bg-current shadow-[0_6px_0_currentColor,0_-6px_0_currentColor]" />
@@ -35,7 +39,7 @@ export default function Navbar({ theme = "light", onToggleTheme }) {
           </div>
           <div className="mt-4 flex gap-3">
             <button className={`rounded-full border px-5 py-3 text-sm font-bold ${isDark ? "border-white/15 !text-white" : "border-slate-300 !text-white"}`} type="button" onClick={onToggleTheme}>{isDark ? "Light mode" : "Dark mode"}</button>
-            <Button className="flex-1" href="/register/brand">Start Campaign</Button>
+            <Button className="flex-1" href="/login">Login</Button>
           </div>
         </div>
       )}

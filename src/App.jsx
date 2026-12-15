@@ -13,6 +13,17 @@ import CreateBrandTicket from "./pages/CreateBrandTicket"
 import AssignedTicketCreators from "./pages/AssignedTicketCreators";
 import CreatorNetwork from "./pages/CreatorNetwork";
 import TermPageCreator from "./pages/TermPageCreator";
+import Login from "./pages/Login";
+import LoginForm from "./pages/LoginForm";
+import BrandDashboard from "./pages/BrandDashboard";
+import CreateCampaign from "./pages/CreateCampaign";
+import CreatorDashboard from "./pages/CreatorDashboard";
+import CreatorMyApplications from "./pages/CreatorMyApplications";
+import CreatorMyCollaborations from "./pages/CreatorMyCollaborations";
+import CreatorDeliverables from "./pages/CreatorDeliverables";
+import CreatorEarnings from "./pages/CreatorEarnings";
+import CreatorProfile from "./pages/CreatorProfile";
+import BrandMyCampaigns from "./pages/BrandMyCampaigns";
 function App() {
 
     const [theme, setTheme] = useState(() => {
@@ -31,11 +42,92 @@ function App() {
   };
 
   const path = window.location.pathname;
+if (path === "/login") {
+  return <Login />;
+}
 
-  if (path === "/register/brand") {
-    return <RegisterBrand />;
+if (path === "/login/brand" || path === "/login/creator") {
+  return <LoginForm />;
+}
+if (path === "/brand/dashboard" || path === "/brand/create-campaign") {
+  const user = JSON.parse(localStorage.getItem("influnexa_user") || "null");
+  if (!user || user.accountType !== "brand") {
+    window.location.replace("/login/brand");
+    return null;
+  }
+  return <BrandDashboard />;
+}
+
+ // CREATOR DASHBOARD ROUTE
+  if (path === "/creator/dashboard") {
+    const user = JSON.parse(localStorage.getItem("influnexa_user") || "null");
+    if (!user || user.accountType !== "creator") {
+      window.location.replace("/login/creator");
+      return null;
+    }
+    return <CreatorDashboard />;
   }
 
+  // CREATOR MY APPLICATIONS ROUTE
+if (path === "/creator/my-applications") {
+  const user = JSON.parse(localStorage.getItem("influnexa_user") || "null");
+  if (!user || user.accountType !== "creator") {
+    window.location.replace("/login/creator");
+    return null;
+  }
+  return <CreatorMyApplications />;
+}
+
+// CREATOR MY COLLABORATIONS ROUTE
+if (path === "/creator/my-collaborations") {
+  const user = JSON.parse(localStorage.getItem("influnexa_user") || "null");
+  if (!user || user.accountType !== "creator") {
+    window.location.replace("/login/creator");
+    return null;
+  }
+  return <CreatorMyCollaborations />;
+}
+
+// CREATOR DELIVERABLES ROUTE
+if (path === "/creator/deliverables") {
+  const user = JSON.parse(localStorage.getItem("influnexa_user") || "null");
+  if (!user || user.accountType !== "creator") {
+    window.location.replace("/login/creator");
+    return null;
+  }
+  return <CreatorDeliverables />;
+}
+if(path==="/creator/profile"||path==="/creator/profile/edit"){
+ const user=JSON.parse(localStorage.getItem("influnexa_user")||"null");
+ if(!user||user.accountType!=="creator"){window.location.replace("/login/creator");return null;}
+ return <CreatorProfile/>;
+}
+
+if(path==="/creator/earnings"){
+ const user=JSON.parse(localStorage.getItem("influnexa_user")||"null");
+ if(!user||user.accountType!=="creator"){window.location.replace("/login/creator");return null;}
+ return <CreatorEarnings/>;
+}
+
+// BRAND DASHBOARD ROUTES
+if (
+  path === "/brand/dashboard" ||
+  path === "/brand/create-campaign" ||
+  path === "/brand/my-campaigns"
+) {
+  const user = JSON.parse(localStorage.getItem("influnexa_user") || "null");
+
+  if (!user || user.accountType !== "brand") {
+    window.location.replace("/login/brand");
+    return null;
+  }
+
+  if (path === "/brand/my-campaigns") {
+    return <BrandMyCampaigns />;
+  }
+
+  return <BrandDashboard />;
+}
   if (path === "/register/influencer") {
     return <RegisterInfluencer />;
   }
