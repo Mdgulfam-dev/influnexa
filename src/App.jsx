@@ -23,7 +23,7 @@ import CreatorMyCollaborations from "./pages/CreatorMyCollaborations";
 import CreatorDeliverables from "./pages/CreatorDeliverables";
 import CreatorEarnings from "./pages/CreatorEarnings";
 import CreatorProfile from "./pages/CreatorProfile";
-import BrandMyCampaigns from "./pages/BrandMyCampaigns";
+
 function App() {
 
     const [theme, setTheme] = useState(() => {
@@ -49,7 +49,9 @@ if (path === "/login") {
 if (path === "/login/brand" || path === "/login/creator") {
   return <LoginForm />;
 }
-if (path === "/brand/dashboard" || path === "/brand/create-campaign") {
+
+// BRAND DASHBOARD ROUTES
+if (["/brand/dashboard","/brand/create-campaign","/brand/my-campaigns","/brand/applications"].includes(path)) {
   const user = JSON.parse(localStorage.getItem("influnexa_user") || "null");
   if (!user || user.accountType !== "brand") {
     window.location.replace("/login/brand");
@@ -109,25 +111,7 @@ if(path==="/creator/earnings"){
  return <CreatorEarnings/>;
 }
 
-// BRAND DASHBOARD ROUTES
-if (
-  path === "/brand/dashboard" ||
-  path === "/brand/create-campaign" ||
-  path === "/brand/my-campaigns"
-) {
-  const user = JSON.parse(localStorage.getItem("influnexa_user") || "null");
 
-  if (!user || user.accountType !== "brand") {
-    window.location.replace("/login/brand");
-    return null;
-  }
-
-  if (path === "/brand/my-campaigns") {
-    return <BrandMyCampaigns />;
-  }
-
-  return <BrandDashboard />;
-}
   if (path === "/register/influencer") {
     return <RegisterInfluencer />;
   }
